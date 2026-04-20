@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trắc Nghiệm Tiếng Anh 8 - Unit 9</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;width:100%}
+body{font-family:'Nunito',sans-serif;background:#0f172a;color:#e2e8f0;overflow-x:hidden}
+.app-wrap{width:100%;min-height:100%;background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%);position:relative;overflow:auto}
+.app-wrap::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 20% 20%,rgba(56,189,248,.08) 0%,transparent 50%),radial-gradient(circle at 80% 80%,rgba(168,85,247,.08) 0%,transparent 50%);pointer-events:none}
+.container{max-width:900px;margin:0 auto;padding:20px;position:relative;z-index:1}
+.header{text-align:center;padding:30px 0 20px}
+.header h1{font-size:28px;font-weight:900;background:linear-gradient(135deg,#38bdf8,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px}
+.header p{color:#94a3b8;font-size:15px;margin-top:4px;font-weight:600}
+.card{background:rgba(30,41,59,.8);border:1px solid rgba(148,163,184,.1);border-radius:16px;padding:28px;margin-bottom:20px;backdrop-filter:blur(10px)}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-weight:700;margin-bottom:6px;color:#94a3b8;font-size:14px}
+.form-group input{width:100%;padding:12px 16px;border-radius:10px;border:2px solid rgba(148,163,184,.2);background:rgba(15,23,42,.6);color:#e2e8f0;font-size:16px;font-family:'Nunito',sans-serif;transition:.2s}
+.form-group input:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 32px;border-radius:12px;border:none;font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:.2s;gap:8px}
+.btn-primary{background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;box-shadow:0 4px 15px rgba(56,189,248,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(56,189,248,.4)}
+.btn-danger{background:linear-gradient(135deg,#ef4444,#f97316);color:#fff}
+.btn-danger:hover{transform:translateY(-2px)}
+.btn-secondary{background:rgba(148,163,184,.15);color:#e2e8f0;border:1px solid rgba(148,163,184,.2)}
+.btn-secondary:hover{background:rgba(148,163,184,.25)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+.btn-group{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.q-card{background:rgba(30,41,59,.6);border:1px solid rgba(148,163,184,.08);border-radius:14px;padding:20px;margin-bottom:14px;transition:.2s}
+.q-num{display:inline-block;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;font-weight:800;font-size:13px;padding:4px 12px;border-radius:20px;margin-bottom:10px}
+.q-text{font-size:17px;font-weight:700;color:#f1f5f9;margin-bottom:14px}
+.q-text em{color:#38bdf8;font-style:normal;font-weight:800}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}}
+.opt{position:relative}
+.opt input{display:none}
+.opt label{display:block;padding:11px 14px;border-radius:10px;border:2px solid rgba(148,163,184,.15);cursor:pointer;font-size:15px;font-weight:600;transition:.2s;background:rgba(15,23,42,.4)}
+.opt label:hover{border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.05)}
+.opt input:checked+label{border-color:#38bdf8;background:rgba(56,189,248,.12);color:#38bdf8}
+.opt label .letter{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:rgba(148,163,184,.1);font-size:13px;font-weight:800;margin-right:8px}
+.q-card.correct{border-color:#22c55e;background:rgba(34,197,94,.06)}
+.q-card.correct .q-num{background:#22c55e}
+.q-card.wrong{border-color:#ef4444;background:rgba(239,68,68,.06)}
+.q-card.wrong .q-num{background:#ef4444}
+.correct-answer{color:#22c55e;font-weight:700;font-size:14px;margin-top:8px}
+.progress-bar{width:100%;height:6px;background:rgba(148,163,184,.15);border-radius:3px;margin:16px 0;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#a855f7);border-radius:3px;transition:width .3s}
+.timer{font-size:14px;color:#94a3b8;font-weight:700;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.stat{text-align:center;padding:16px;border-radius:12px;background:rgba(15,23,42,.5);border:1px solid rgba(148,163,184,.1)}
+.stat .val{font-size:32px;font-weight:900}
+.stat .lbl{font-size:12px;color:#94a3b8;font-weight:600;margin-top:2px}
+.stat.green .val{color:#22c55e}
+.stat.red .val{color:#ef4444}
+.stat.blue .val{color:#38bdf8}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:rgba(56,189,248,.1);color:#38bdf8;padding:10px 8px;text-align:left;font-weight:700;font-size:13px;border-bottom:2px solid rgba(56,189,248,.2)}
+td{padding:9px 8px;border-bottom:1px solid rgba(148,163,184,.08);color:#cbd5e1}
+tr:hover td{background:rgba(148,163,184,.04)}
+.toast{position:fixed;top:20px;right:20px;padding:14px 20px;border-radius:12px;font-weight:700;font-size:14px;z-index:999;animation:slideIn .3s;background:#22c55e;color:#fff}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+.hidden{display:none!important}
+.scroll-top{position:fixed;bottom:20px;right:20px;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff;border:none;cursor:pointer;font-size:20px;z-index:50;display:none;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(0,0,0,.3)}
+.emoji{font-size:48px;margin-bottom:10px}
+.tab-bar{display:flex;gap:4px;background:rgba(15,23,42,.5);border-radius:12px;padding:4px;margin-bottom:20px}
+.tab{flex:1;padding:10px;text-align:center;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;color:#94a3b8;transition:.2s}
+.tab.active{background:linear-gradient(135deg,#38bdf8,#818cf8);color:#fff}
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-wrap" id="appWrap">
+   <div class="container">
+    <div class="header">
+     <h1 id="mainTitle">TRẮC NGHIỆM TIẾNG ANH 8</h1>
+     <p id="subTitle">UNIT 9 - VOCABULARY</p>
+    </div><!-- LOGIN SCREEN -->
+    <div id="screenLogin">
+     <div class="card" style="max-width:480px;margin:0 auto">
+      <div style="text-align:center;margin-bottom:20px">
+       <div class="emoji">
+        📝
+       </div>
+       <h2 style="font-size:20px;font-weight:800;color:#f1f5f9">Nhập thông tin học sinh</h2>
+      </div>
+      <div class="form-group"><label>Họ và tên</label> <input type="text" id="inpName" placeholder="Nguyễn Văn A" maxlength="50">
+      </div>
+      <div class="form-group"><label>Lớp</label> <input type="text" id="inpClass" placeholder="8A1" maxlength="10">
+      </div>
+      <div id="loginErr" style="color:#ef4444;font-size:13px;font-weight:700;margin-bottom:10px" class="hidden"></div>
+      <div class="btn-group"><button class="btn btn-primary" onclick="startQuiz()" style="width:100%">🚀 Bắt đầu làm bài</button>
+      </div>
+      <div style="margin-top:16px;text-align:center"><button class="btn btn-secondary" onclick="showScreen('screenHistory')" style="font-size:13px">📊 Xem bảng tổng hợp</button>
+      </div>
+     </div>
+    </div><!-- QUIZ SCREEN -->
+    <div id="screenQuiz" class="hidden">
+     <div class="card" style="position:sticky;top:0;z-index:10;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+       <div style="font-weight:800;color:#f1f5f9;font-size:15px" id="quizStudent"></div>
+       <div class="timer" id="quizTimer">
+        ⏱ 00:00
+       </div>
+      </div>
+      <div class="progress-bar">
+       <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <div id="quizProgress">
+       0/10 câu đã trả lời
+      </div>
+     </div>
+     <div id="questionsContainer"></div>
+     <div class="btn-group" style="padding-bottom:30px"><button class="btn btn-primary" onclick="submitQuiz()" id="btnSubmit">📤 Nộp bài</button>
+     </div>
+    </div><!-- RESULT SCREEN -->
+    <div id="screenResult" class="hidden">
+     <div class="card" style="text-align:center">
+      <div id="resultEmoji" class="emoji"></div>
+      <h2 style="font-size:22px;font-weight:900;color:#f1f5f9" id="resultTitle"></h2>
+      <p style="color:#94a3b8;margin-top:4px" id="resultStudent"></p>
+     </div>
+     <div class="stats" id="resultStats"></div>
+     <div class="tab-bar">
+      <div class="tab active" onclick="showResultTab('all')">
+       Tất cả
+      </div>
+      <div class="tab" onclick="showResultTab('wrong')">
+       ❌ Sai
+      </div>
+      <div class="tab" onclick="showResultTab('correct')">
+       ✅ Đúng
+      </div>
+     </div>
+     <div id="resultQuestions"></div>
+     <div class="btn-group" style="padding-bottom:30px"><button class="btn btn-primary" onclick="retakeQuiz()">🔄 Làm lại</button> <button class="btn btn-secondary" onclick="showScreen('screenHistory')">📊 Bảng tổng hợp</button> <button class="btn btn-secondary" onclick="showScreen('screenLogin')">🏠 Trang chủ</button>
+     </div>
+    </div><!-- HISTORY SCREEN -->
+    <div id="screenHistory" class="hidden">
+     <div class="card">
+      <h2 style="font-size:20px;font-weight:800;color:#f1f5f9;margin-bottom:16px">📊 Bảng Tổng Hợp Kết Quả</h2>
+      <div style="overflow-x:auto" id="historyTable"></div>
+      <div class="btn-group"><button class="btn btn-secondary" onclick="showScreen('screenLogin')">🏠 Trang chủ</button> <button class="btn btn-danger" onclick="confirmClear()" id="btnClear">🗑 Xóa bảng tổng hợp</button>
+      </div>
+      <div id="clearConfirm" class="hidden" style="text-align:center;margin-top:14px;padding:14px;border-radius:10px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3)">
+       <p style="font-weight:700;color:#fca5a5;margin-bottom:10px">Bạn chắc chắn muốn xóa tất cả?</p><button class="btn btn-danger" onclick="clearHistory()" style="font-size:13px;padding:8px 20px">Xóa hết</button> <button class="btn btn-secondary" onclick="document.getElementById('clearConfirm').classList.add('hidden')" style="font-size:13px;padding:8px 20px">Hủy</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <script>
+// GRAMMAR QUESTIONS - Word Ordering (Sắp xếp từ) - 10 câu
+const QUESTIONS_DATA = [
+  {
+    question: "Arrange the words in the correct order:",
+    words: ["when", "the", "earthquake", "struck", "we", "were", "sleeping"],
+    correct: "We were sleeping when the earthquake struck.",
+    hint: "Subject + Past Continuous + 'when' + Past Simple",
+    explanation: "Khi sử dụng 'when' với Past Continuous, câu chính ở Past Continuous đặt trước, mệnh đề 'when' ở Past Simple đặt sau."
+  },
+  {
+    question: "Arrange the words in the correct order:",
+    words: ["a", "disaster", "caused", "heavy", "the", "storm", "property", "damage", "to"],
+    correct: "The heavy storm caused a disaster and property damage.",
+    hint: "Subject + Past Simple verb + object",
+    explanation: "Câu Past Simple: chủ ngữ (The heavy storm) + động từ (caused) + tân ngữ (a disaster and property damage)."
+  },
+  {
+    question: "Arrange the words in the correct order:",
+    words: ["the", "disaster", "workers", "while", "rescue", "happened", "were", "helping", "the", "victims"],
+    correct: "While the rescue workers were helping the victims, the disaster happened.",
+    hint: "'While' + Past Continuous + Past Simple",
+    explanation: "'While' thường đi với Past Continuous. Mệnh đề 'while' đặt trước khi nó là hành động nền."
+  },
+  {
+    question: "Arrange the words in the correct order:",
+    words: ["the", "volcano", "erupted", "ash", "a", "thick", "layer", "of", "fell", "when"],
+    correct: "When the volcano erupted, a thick layer of ash fell.",
+    hint: "'When' + Past Simple + Past Simple",
+    explanation: "Cả hai hành động đều hoàn thành. Mệnh đề 'when' có thể đặt trước hoặc sau."
+  },
+  {
+    question: "Arrange the words in the correct order:",
+    words: ["the", "earthquake", "trembled", "buildings", "the", "ground", "shook", "while", "violently"],
+    correct: "While the ground shook violently, the buildings trembled.",
+    hint: "'While' + Past Continuous + Past Simple",
+    explanation: "'While' đi với Past Continuous mô tả hành động nền (the ground shook)."
+  },
+  {
+    question: "Arrange the words in the correct order:",
+    words: ["the", "tsunami", "the", "affected", "when", "coastal", "areas", "hit", "it", "destroyed"],
+    correct: "When the tsunami hit, it destroyed the affected coastal areas.",
+    hint: "'When' + Past Simple (main clause) + Past Simple (when clause)",
+    explanation: "Hai sự kiện chính xảy ra liên tiếp. 'When' nối hai hành động Past Simple."
+  },
+  {
+    question: "Arrange the words in the correct order:",
+    words: ["were", "the", "residents", "in", "fear", "the", "landslide", "while", "occurred"],
+    correct: "The residents were in fear while the landslide occurred.",
+    hint: "Main clause (Past Continuous) + 'while' + Past Simple",
+    explanation: "'Were in fear' (Past Continuous) là trạng thái khi sự kiện xảy ra (landslide occurred - Past Simple)."
+  },
+  {
+    question: "Arrange the words in the correct order:",
+    words: ["the", "authority", "warned", "when", "the", "storm", "people", "was", "moving", "towards", "the", "city"],
+    correct: "The authority warned people when the storm was moving towards the city.",
+    hint: "Main clause (Past Simple) + 'when' + Past Continuous",
+    explanation: "'Warned' (Past Simple) là hành động chính. 'Was moving' (Past Continuous) là bối cảnh khi nó xảy ra."
+  },
+  {
+    question: "Arrange the words in the correct order:",
+    words: ["the", "rescue", "pulled", "workers", "up", "the", "victims", "from", "while", "the", "mud", "they", "were", "frightened"],
+    correct: "While the victims were frightened, the rescue workers pulled them up from the mud.",
+    hint: "'While' + Past Continuous (main) + Past Simple (action)",
+    explanation: "'Were frightened' (Past Continuous) mô tả trạng thái tinh thần. 'Pulled up' là hành động của rescue workers."
+  },
+  {
+    question: "Arrange the words in the correct order:",
+    words: ["the", "earthquake", "happened", "suddenly", "people", "when", "were", "leaving", "their", "homes", "for", "the", "shelter"],
+    correct: "The earthquake happened suddenly when people were leaving their homes for the shelter.",
+    hint: "Past Simple + 'when' + Past Continuous",
+    explanation: "'Happened' (Past Simple) là sự kiện chính. 'Were leaving' (Past Continuous) mô tả những gì đang xảy ra lúc đó."
+  }
+];
+
+let VOCAB = QUESTIONS_DATA;
+
+let studentName='', studentClass='', questions=[], timerInterval, startTime, answered=0;
+
+const defaultConfig = {
+  quiz_title: 'TRẮC NGHIỆM TIẾNG ANH 8',
+  subtitle: 'UNIT 9 - VOCABULARY',
+  background_color: '#0f172a',
+  surface_color: '#1e293b',
+  text_color: '#e2e8f0',
+  primary_color: '#38bdf8',
+  accent_color: '#a855f7',
+  font_family: 'Nunito',
+  font_size: 16
+};
+
+function applyConfig(cfg) {
+  const t = cfg.quiz_title || defaultConfig.quiz_title;
+  const s = cfg.subtitle || defaultConfig.subtitle;
+  const el1 = document.getElementById('mainTitle');
+  const el2 = document.getElementById('subTitle');
+  if(el1) el1.textContent = t;
+  if(el2) el2.textContent = s;
+  const font = cfg.font_family || defaultConfig.font_family;
+  document.body.style.fontFamily = `${font}, Nunito, sans-serif`;
+  const bg = cfg.background_color || defaultConfig.background_color;
+  const pc = cfg.primary_color || defaultConfig.primary_color;
+  const ac = cfg.accent_color || defaultConfig.accent_color;
+  const tc = cfg.text_color || defaultConfig.text_color;
+  const sc = cfg.surface_color || defaultConfig.surface_color;
+  document.documentElement.style.setProperty('--bg', bg);
+  document.documentElement.style.setProperty('--pc', pc);
+  document.documentElement.style.setProperty('--ac', ac);
+  document.documentElement.style.setProperty('--tc', tc);
+  document.documentElement.style.setProperty('--sc', sc);
+  document.body.style.background = bg;
+  document.body.style.color = tc;
+  const wrap = document.getElementById('appWrap');
+  if(wrap) wrap.style.background = `linear-gradient(135deg,${bg} 0%,${sc} 50%,${bg} 100%)`;
+  const h1 = document.getElementById('mainTitle');
+  if(h1) h1.style.backgroundImage = `linear-gradient(135deg,${pc},${ac})`;
+}
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async(cfg)=> applyConfig(cfg),
+  mapToCapabilities:(cfg)=>({
+    recolorables:[
+      {get:()=>cfg.background_color||defaultConfig.background_color, set:v=>{cfg.background_color=v;window.elementSdk.setConfig({background_color:v})}},
+      {get:()=>cfg.surface_color||defaultConfig.surface_color, set:v=>{cfg.surface_color=v;window.elementSdk.setConfig({surface_color:v})}},
+      {get:()=>cfg.text_color||defaultConfig.text_color, set:v=>{cfg.text_color=v;window.elementSdk.setConfig({text_color:v})}},
+      {get:()=>cfg.primary_color||defaultConfig.primary_color, set:v=>{cfg.primary_color=v;window.elementSdk.setConfig({primary_color:v})}},
+      {get:()=>cfg.accent_color||defaultConfig.accent_color, set:v=>{cfg.accent_color=v;window.elementSdk.setConfig({accent_color:v})}}
+    ],
+    borderables:[],
+    fontEditable:{get:()=>cfg.font_family||defaultConfig.font_family, set:v=>{cfg.font_family=v;window.elementSdk.setConfig({font_family:v})}},
+    fontSizeable:{get:()=>cfg.font_size||defaultConfig.font_size, set:v=>{cfg.font_size=v;window.elementSdk.setConfig({font_size:v})}}
+  }),
+  mapToEditPanelValues:(cfg)=>new Map([
+    ["quiz_title", cfg.quiz_title||defaultConfig.quiz_title],
+    ["subtitle", cfg.subtitle||defaultConfig.subtitle]
+  ])
+});
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function generateQuestions(){
+  const qs=[];
+  const pool=[...QUESTIONS_DATA];
+  shuffle(pool);
+  pool.forEach((item,i)=>{
+    qs.push({
+      num:i+1,
+      question:item.question,
+      words:item.words,
+      correctSentence:item.correct,
+      hint:item.hint,
+      explanation:item.explanation,
+      userAnswer:''
+    });
+  });
+  return qs;
+}
+
+function showScreen(id){
+  ['screenLogin','screenQuiz','screenResult','screenHistory'].forEach(s=>{
+    document.getElementById(s).classList.toggle('hidden',s!==id);
+  });
+  window.scrollTo({top:0});
+  if(id==='screenHistory') renderHistory();
+}
+
+function showToast(msg){
+  const t=document.createElement('div');
+  t.className='toast';
+  t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2500);
+}
+
+function startQuiz(){
+  const n=document.getElementById('inpName').value.trim();
+  const c=document.getElementById('inpClass').value.trim();
+  const err=document.getElementById('loginErr');
+  if(!n||!c){err.textContent='Vui lòng nhập đầy đủ họ tên và lớp!';err.classList.remove('hidden');return}
+  err.classList.add('hidden');
+  studentName=n;studentClass=c;
+  questions=generateQuestions();
+  answered=0;
+  renderQuiz();
+  showScreen('screenQuiz');
+  startTime=Date.now();
+  timerInterval=setInterval(updateTimer,1000);
+}
+
+function updateTimer(){
+  const s=Math.floor((Date.now()-startTime)/1000);
+  const m=Math.floor(s/60);
+  const sec=s%60;
+  document.getElementById('quizTimer').textContent=`⏱ ${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function renderQuiz(){
+  document.getElementById('quizStudent').textContent=`${studentName} - ${studentClass}`;
+  const c=document.getElementById('questionsContainer');
+  c.innerHTML='';
+  questions.forEach((q,qi)=>{
+    const div=document.createElement('div');
+    div.className='q-card';
+    div.id=`q${qi}`;
+    
+    // Shuffle words for display
+    const shuffledWords=[...q.words].sort(()=>Math.random()-0.5);
+    
+    let wordsHtml='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">';
+    shuffledWords.forEach((word,wi)=>{
+      wordsHtml+=`<button class="word-btn" data-word="${word}" onclick="toggleWord(this,${qi})" style="padding:8px 14px;border-radius:8px;border:2px solid rgba(148,163,184,.3);background:rgba(56,189,248,.1);color:#38bdf8;cursor:pointer;font-weight:600;font-size:13px;transition:.2s" onmouseover="this.style.borderColor='rgba(56,189,248,.6)'" onmouseout="this.style.borderColor='rgba(148,163,184,.3)'">${word}</button>`;
+    });
+    wordsHtml+='</div>';
+    
+    let answerBoxHtml=`<div class="answer-box" id="answerBox${qi}" style="min-height:50px;padding:12px;border:2px dashed rgba(56,189,248,.4);border-radius:10px;background:rgba(56,189,248,.05);display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;color:#cbd5e1;font-size:14px"></div>`;
+    
+    let hintHtml=`<div style="font-size:12px;color:#94a3b8;background:rgba(148,163,184,.08);padding:8px 12px;border-radius:8px;border-left:3px solid #94a3b8;margin-top:12px"><strong>💡 Gợi ý:</strong> ${q.hint}</div>`;
+    
+    div.innerHTML=`<span class="q-num">Câu ${q.question.split('Arrange')[0] ? '0' : qi+1}</span><div class="q-text">${q.question}</div>${wordsHtml}${answerBoxHtml}${hintHtml}`;
+    c.appendChild(div);
+  });
+  updateProgress();
+}
+
+function onAnswer(){
+  answered=0;
+  questions.forEach((q,qi)=>{
+    const box=document.getElementById(`answerBox${qi}`);
+    if(box && box.textContent.trim()){answered++;}
+  });
+  updateProgress();
+}
+
+function toggleWord(btn,qi){
+  const box=document.getElementById(`answerBox${qi}`);
+  const word=btn.dataset.word;
+  if(btn.style.opacity==='0.4'){
+    btn.style.opacity='1';
+    btn.style.background='rgba(56,189,248,.1)';
+    const idx=box.textContent.split(' ').findIndex(w=>w===word);
+    if(idx>=0){
+      const words=box.innerHTML.split('<span');
+      const removed=words.map((w,i)=>i===0?w:w).join('<span').replace(new RegExp(`<span[^>]*>${word}</span>\\s*`,'g'),'');
+      box.innerHTML=removed||'(drag từ vào đây)';
+    }
+  }else{
+    btn.style.opacity='0.4';
+    btn.style.background='rgba(34,197,94,.2)';
+    const span=document.createElement('span');
+    span.style.cssText='background:rgba(34,197,94,.15);padding:4px 8px;border-radius:6px;color:#22c55e;font-weight:600;white-space:nowrap';
+    span.textContent=word;
+    box.innerHTML='';
+    const words=questions[qi].userAnswer.split(' ').concat([word]);
+    questions[qi].userAnswer=words.filter(w=>w).join(' ');
+    box.textContent=questions[qi].userAnswer||'';
+  }
+  onAnswer();
+}
+
+function updateProgress(){
+  document.getElementById('quizProgress').textContent=`${answered}/10 câu đã trả lời`;
+  document.getElementById('progressFill').style.width=`${(answered/10)*100}%`;
+}
+
+function submitQuiz(){
+  clearInterval(timerInterval);
+  const elapsed=Math.floor((Date.now()-startTime)/1000);
+  let correct=0;
+  const results=questions.map((q,qi)=>{
+    const userAns=q.userAnswer.trim().toLowerCase();
+    const correctAns=q.correctSentence.trim().toLowerCase();
+    const isCorrect=userAns===correctAns;
+    if(isCorrect)correct++;
+    return{...q,isCorrect,userAnswer:q.userAnswer};
+  });
+  const score=Math.round((correct/10)*10*10)/10;
+  const timeStr=`${String(Math.floor(elapsed/60)).padStart(2,'0')}:${String(elapsed%60).padStart(2,'0')}`;
+  const hist=JSON.parse(localStorage.getItem('quizHistory')||'[]');
+  hist.push({name:studentName,cls:studentClass,correct,total:10,score,time:new Date().toLocaleString('vi-VN'),duration:timeStr});
+  localStorage.setItem('quizHistory',JSON.stringify(hist));
+  showResults(results,correct,score,timeStr);
+}
+
+function showResults(results,correct,score,duration){
+  const wrong=10-correct;
+  let emoji='😢',title='Cần cố gắng thêm!';
+  if(score>=9){emoji='🏆';title='Xuất sắc!';}
+  else if(score>=7){emoji='😄';title='Giỏi lắm!';}
+  else if(score>=5){emoji='🙂';title='Khá tốt!';}
+  document.getElementById('resultEmoji').textContent=emoji;
+  document.getElementById('resultTitle').textContent=title;
+  document.getElementById('resultStudent').textContent=`${studentName} - ${studentClass} | ⏱ ${duration}`;
+  document.getElementById('resultStats').innerHTML=`
+    <div class="stat green"><div class="val">${correct}/10</div><div class="lbl">Câu đúng</div></div>
+    <div class="stat red"><div class="val">${wrong}/10</div><div class="lbl">Câu sai</div></div>
+    <div class="stat blue"><div class="val">${score}</div><div class="lbl">Điểm /10</div></div>`;
+  window._resultData=results;
+  showResultTab('all');
+  showScreen('screenResult');
+}
+
+function showResultTab(filter){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  const c=document.getElementById('resultQuestions');
+  c.innerHTML='';
+  const data=window._resultData.filter(r=>{
+    if(filter==='correct')return r.isCorrect;
+    if(filter==='wrong')return!r.isCorrect;
+    return true;
+  });
+  if(!data.length){c.innerHTML='<div class="card" style="text-align:center;color:#94a3b8">Không có câu nào trong mục này</div>';return}
+  data.forEach(r=>{
+    const div=document.createElement('div');
+    div.className=`q-card ${r.isCorrect?'correct':'wrong'}`;
+    const statusIcon=r.isCorrect?'✅':'❌';
+    const userAnsDisplay=r.userAnswer||'(không trả lời)';
+    div.innerHTML=`<span class="q-num">${statusIcon} Câu ${r.num}</span><div class="q-text">${r.question}</div>`;
+    
+    if(!r.isCorrect){
+      div.innerHTML+=`<div style="background:rgba(239,68,68,.1);border-left:3px solid #ef4444;padding:10px 12px;border-radius:6px;margin:10px 0;font-size:13px">
+        <div style="color:#fca5a5;font-weight:700;margin-bottom:4px">Bạn trả lời:</div>
+        <div style="color:#cbd5e1;font-style:italic">"${userAnsDisplay}"</div>
+      </div>`;
+    }
+    
+    div.innerHTML+=`<div style="background:rgba(34,197,94,.1);border-left:3px solid #22c55e;padding:10px 12px;border-radius:6px;margin:10px 0;font-size:13px">
+      <div style="color:#86efac;font-weight:700;margin-bottom:4px">✓ Đáp án đúng:</div>
+      <div style="color:#cbd5e1">"${r.correctSentence}"</div>
+    </div>`;
+    
+    div.innerHTML+=`<div style="background:rgba(148,163,184,.08);padding:10px 12px;border-radius:6px;margin-top:10px;font-size:12px;color:#cbd5e1;line-height:1.6"><strong style="color:#a8d5ff">📚 Giải thích:</strong> ${r.explanation}</div>`;
+    
+    c.appendChild(div);
+  });
+}
+
+function retakeQuiz(){
+  questions=generateQuestions();
+  answered=0;
+  renderQuiz();
+  showScreen('screenQuiz');
+  startTime=Date.now();
+  timerInterval=setInterval(updateTimer,1000);
+}
+
+function renderHistory(){
+  const hist=JSON.parse(localStorage.getItem('quizHistory')||'[]');
+  const el=document.getElementById('historyTable');
+  if(!hist.length){el.innerHTML='<p style="text-align:center;color:#94a3b8;padding:20px">Chưa có kết quả nào.</p>';return}
+  let rows=hist.map((h,i)=>`<tr><td>${i+1}</td><td>${h.name}</td><td>${h.cls}</td><td>${h.correct}/${h.total||10}</td><td>${h.score}</td><td>${h.duration||'--'}</td><td>${h.time}</td></tr>`).join('');
+  el.innerHTML=`<table><thead><tr><th>STT</th><th>Họ tên</th><th>Lớp</th><th>Đúng</th><th>Điểm</th><th>Thời gian</th><th>Ngày nộp</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function confirmClear(){document.getElementById('clearConfirm').classList.remove('hidden')}
+function clearHistory(){localStorage.removeItem('quizHistory');renderHistory();document.getElementById('clearConfirm').classList.add('hidden');showToast('Đã xóa bảng tổng hợp!')}
+
+window.addEventListener('scroll',()=>{
+  const btn=document.getElementById('scrollTop');
+  btn.style.display=window.scrollY>300?'flex':'none';
+});
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ef05e24d54ddd55',t:'MTc3NjY0ODQ1OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
